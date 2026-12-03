@@ -14,6 +14,9 @@ public class AudioManager : MonoBehaviour {
     public AudioClip rockBreak2Clip;
     public AudioSource pop;
     public AudioClip popClip;
+    [Header("DayAndNight")]
+    public AudioSource goodNight;
+    public AudioClip goodNightClip;
 
     public bool playBreakVariant;
     public bool useAgudo;
@@ -21,6 +24,10 @@ public class AudioManager : MonoBehaviour {
     public static AudioManager instance;
     private void Awake() {
         if (!instance) { instance = this; }
+    }
+
+    public void PlayGoodNight() {
+        goodNight.PlayOneShot(goodNightClip);
     }
 
     public void PlayPop() {
